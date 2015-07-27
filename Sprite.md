@@ -15,8 +15,8 @@ sprite Sprite.create( ... )
 * **filepath** - relative path of the image file including any subdirectories
 >
 ###### Optional Arguments
-* **layer** - the [Layer](../Layers) on which the sprite should appear
-* **origin** - the [Origin](../Origin) of the image
+* **layer** - the [Layer](../wiki/Layers) on which the sprite should appear
+* **origin** - the [Origin](../wiki/Origin) of the image
 * **x** - x coordinate of the sprite
 * **y** - y coordinate of the sprite
 >
@@ -40,7 +40,7 @@ Sprite:delay( int time )
 Sprite:setDelayTime( int time )
 ```
 
-All timing values are in **milliseconds** (or **ms** for short). More detailed information on timing can be found [here.](../Timing)
+All timing values are in **milliseconds** (or **ms** for short). More detailed information on timing can be found [here.](../wiki/Timing)
 
 ## Fade
 >
@@ -62,7 +62,7 @@ Sprite:hide()
 >
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
-* **easing** - an [Easing](../Easing) function to use
+* **easing** - an [Easing](../wiki/Easing) function to use
 
 
 ## Move
@@ -91,7 +91,7 @@ Sprite:moveToY( int ty [, int duration = 0, Easing easing = Linear] )
 >
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
-* **easing** - an [Easing](../Easing) function to use
+* **easing** - an [Easing](../wiki/Easing) function to use
 
 
 ## Scale
@@ -118,7 +118,7 @@ Sprite:vecScaleTo( float endscale_x, float endscale_y [, int duration = 0, Easin
 >
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
-* **easing** - an [Easing](../Easing) function to use
+* **easing** - an [Easing](../wiki/Easing) function to use
 
 
 ## Rotate
@@ -136,7 +136,7 @@ Sprite:rotateTo( float toradians [, int duration = 0, Easing easing = Linear] )
 >
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
-* **easing** - an [Easing](../Easing) function to use
+* **easing** - an [Easing](../wiki/Easing) function to use
 
 
 ## Color
@@ -156,7 +156,7 @@ Sprite:colorTo( int tRed, int tGreen, int tBlue [, int duration = 0, Easing easi
 >
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
-* **easing** - an [Easing](../Easing) function to use
+* **easing** - an [Easing](../wiki/Easing) function to use
 
 ***
 
