@@ -1,5 +1,5 @@
 # Sprite
-These are all the methods supported by the Sprite class. Most of the animation-related methods also have an additional _to_ version of the method which can be used when the starting values aren't important.
+These are all the methods supported by the Sprite class.
 
 ***
 
@@ -7,6 +7,8 @@ These are all the methods supported by the Sprite class. Most of the animation-r
 >
 ```lua
 sprite Sprite( string filepath [, Layer layer = Background, Origin origin = TopLeft, int x = 0, int y = 0] )
+or
+sprite Sprite.create( ... )
 ```
 >
 ###### Required Arguments
@@ -26,9 +28,23 @@ sprite Sprite( string filepath [, Layer layer = Background, Origin origin = TopL
 
 # Commands
 
+These are the available commands used to animate sprites. The return value of these methods is the object itself so you can easily chain multiple commands together consecutively.
+Most of the commands also have an additional _to_ version of the method which can be used when the starting values aren't important.
+
+The commands do not have a _start time_ parameter; instead they use the global time value and their own _local time_ to calculate the required offsets. This is why you only need to pass the duration of the animation to the sprite.
+
+Global time can be adjusted using the [Timing](../Timing) functions. This affects all objects in your script.
+Every sprite also has the following methods for changing their local time:
+```lua
+Sprite:delay( int time )
+Sprite:setDelayTime( int time )
+```
+
+All timing values are in **milliseconds** (or **ms** for short). More detailed information on timing can be found [here.](../Timing)
+
 ## Fade
 >
-Changes the alpha (opacity) of an object. Value must be between **0.0** (fully invisible) and **1.0** (fully visible)
+Changes the alpha (opacity) of an object. Value must be between **0.0** (fully invisible) and **1.0** (fully visible).
 >
 ```lua
 Sprite:fade( float startalpha, float endalpha [, int duration = 0, Easing easing = Linear] )
@@ -46,17 +62,73 @@ Sprite:fadeTo( float endalpha [, int duration = 0, Easing easing = Linear] )
 
 ## Move
 >
-Move an object across the screen. Coordinates must be integer values (whole numbers). **0, 0** is the top left corner of the screen and **640, 480** is the bottom right corner of the screen.
-```lua
+Move an object across the screen. Coordinates must be integer values (whole numbers). **0, 0** is the top left corner of the screen and **640, 480** is the bottom right corner of the screen. Movement is relative to the sprite's origin.
 >
+```lua
 Sprite:move( int sx, int sy, int tx, int ty [, int duration = 0, Easing easing = Linear] )
 Sprite:moveTo( int tx, int ty [, int duration = 0, Easing easing = Linear] )
 ```
+Additionally, the following methods are available for independent movement of each axis.
+```lua
+Sprite:moveX( int sx, int tx [, int duration = 0, Easing easing = Linear] )
+Sprite:moveToX( int tx [, int duration = 0, Easing easing = Linear] )  
+```
+```lua
+Sprite:moveY( int sy, int ty [, int duration = 0, Easing easing = Linear] )
+Sprite:moveToY( int ty [, int duration = 0, Easing easing = Linear] )
+```
+>
 ###### Required Arguments
 * **sx** - starting x coordinate
 * **sy** - starting y coordinate
 * **tx** - target x coordinate
 * **ty** - target y coordinate
+>
+###### Optional Arguments
+* **duration** - duration of the transition in **ms**
+* **easing** - an [Easing](../Easing) function to use
+
+
+## Scale
+>
+Changes the size of an object as it appears on the screen. Scale value is a floating point number (decimal) and it defaults to **1.0**. Scaling an object to **2.0** will make it appear twice as large, likewise setting the scale to **0.5** will make it appear half it's original size. Using negative values as scale will flip the image around. Scaling is affected by the sprite's Origin.
+>
+```lua
+Sprite:scale( float startscale, float endscale [, int duration = 0, Easing easing = Linear] )
+Sprite:scaleTo( float endscale [, int duration = 0, Easing easing = Linear] )
+```
+Additionally, the Vector Scale commands allow for independent scaling of each axis.
+```lua
+Sprite:vecScale( float startscale_x, float startscale_y, float endscale_x, float endscale_y [, int duration = 0, Easing easing = Linear] )
+Sprite:vecScaleTo( float endscale_x, float endscale_y [, int duration = 0, Easing easing = Linear] )  
+```
+>
+###### Required Arguments
+* **startscale** - scale value at start
+* **endscale** - scale value at end
+>
+* **startscale_x** - x-axis scale at start
+* **startscale_y** - y-axis scale at start
+* **endscale_x** - x-axis scale at end
+* **endscale_y** - y-axis scale at end
+>
+###### Optional Arguments
+* **duration** - duration of the transition in **ms**
+* **easing** - an [Easing](../Easing) function to use
+
+
+## Rotate
+>
+Rotate an object. Rotation value must be a floating point number (decimal) in **radians**; it defaults to **0.0**. Exceeding 2*pi radians either way will continue rotating as many times as you'd like.
+>
+```lua
+Sprite:rotate( float fromradians, float toradians [, int duration = 0, Easing easing = Linear] )
+Sprite:rotateTo( float toradians [, int duration = 0, Easing easing = Linear] )
+```
+>
+###### Required Arguments
+* **fromradians** - rotation value at start in radians
+* **toradians** - rotation value at end in radians
 >
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
