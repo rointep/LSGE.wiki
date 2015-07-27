@@ -182,7 +182,7 @@ Sprite:setVerticalFlip( bool flipped )
 ## Blend mode
 >
 This toggle changes the way images are rendered onto the screen.
-Currently only two blend modes are supported, therefore this is a toggle instead of a regular command.
+Currently only two blend modes are supported therefore this is a toggle instead of a regular command.
 >
 ```lua
 Sprite:setBlendMode( BlendMode mode )
@@ -191,3 +191,28 @@ Sprite:setBlendMode( BlendMode mode )
 * **mode** - a BlendMode to use. Value can be one of the following:
  * **Blend** - the default. Image uses alpha blending.
  * **Additive** - image uses additive color blending.
+
+***
+
+# Loops
+
+It's very common to have some actions in Storyboarding repeat themselves a fixed number of times. For instance, you may want to have an object to fade in and out constantly during a certain playtime. While LSGE's scripting language already has support for loops, it would be extremely inefficient to use them to add a lot of commands to an object as it would result in huge storyboard filesizes, especially when using many objects. In this case, it would be best to use a **loop** (called a **loop region** in LSGE).
+
+Loops are created by starting a new loop region. Any commands inside that loop region will be repeated a desired number of times. Note that a loop region only affects the sprite it was started on; issuing commands on other sprites is completely independent of this loop region. Loop regions cannot be nested.
+
+While in a loop region, the sprite switches to a new timeline called the _region time_. This works like sprite's _local time_. You can move through the timeline by using the ```Sprite:delay()``` and ```Sprite:setDelayTime()``` methods and all commands issued will take region time into account when calculating offsets. When you end a loop region, the object's timeline will switch back to local time.
+
+> To begin a loop region, use the following method:
+```lua
+Sprite:beginLoopRegion( int repetitions )
+```
+>
+* **repetitions** - an integer value (whole number) indicating how many times the commands inside the loop should repeat
+>
+You may issue as many commands as you want after starting a loop region. All commands issued on this sprite will now be repeated automatically.
+>
+To end a loop region, use the following method:
+```lua
+Sprite:endLoopRegion()
+```
+>
