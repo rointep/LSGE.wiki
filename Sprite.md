@@ -106,7 +106,6 @@ Sprite:vecScaleTo( float endscale_x, float endscale_y [, int duration = 0, Easin
 ###### Required Arguments
 * **startscale** - scale value at start
 * **endscale** - scale value at end
->
 * **startscale_x** - x-axis scale at start
 * **startscale_y** - y-axis scale at start
 * **endscale_x** - x-axis scale at end
@@ -153,3 +152,42 @@ Sprite:colorTo( int tRed, int tGreen, int tBlue [, int duration = 0, Easing easi
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
 * **easing** - an [Easing](../Easing) function to use
+
+***
+
+# Toggles
+
+These are special commands which have no explicit duration; therefore they do not have any transition animations. They are active from when you enable them until you disable them again or until all other commands have finished running.
+
+## Horizontal flip
+>
+This toggle will flip the object horizontally (NOT the same as rotating the object 180 degrees, i.e., pi radians).
+>
+```lua
+Sprite:setHorizontalFlip( bool flipped )
+```
+>
+* **flipped** - a boolean value indicating whether the image should be flipped (_true_ for flipped, _false_ for normal)
+
+## Vertical flip
+>
+This toggle will flip the object vertically.
+>
+```lua
+Sprite:setVerticalFlip( bool flipped )
+```
+>
+* **flipped** - a boolean value indicating whether the image should be flipped (_true_ for flipped, _false_ for normal)
+
+## Blend mode
+>
+This toggle changes the way images are rendered onto the screen.
+Currently only two blend modes are supported, therefore this is a toggle instead of a regular command.
+>
+```lua
+Sprite:setBlendMode( BlendMode mode )
+```
+>
+* **mode** - a BlendMode to use. Value can be one of the following:
+ * **Blend** - the default. Image uses alpha blending.
+ * **Additive** - image uses additive color blending.
