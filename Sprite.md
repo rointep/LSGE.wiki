@@ -91,7 +91,7 @@ Sprite:moveToY( int ty [, int duration = 0, Easing easing = Linear] )
 
 ## Scale
 >
-Changes the size of an object as it appears on the screen. Scale value is a floating point number (decimal) and it defaults to **1.0**. Scaling an object to **2.0** will make it appear twice as large, likewise setting the scale to **0.5** will make it appear half it's original size. Using negative values as scale will flip the image around. Scaling is affected by the sprite's Origin.
+Changes the size of an object as it appears on the screen. Scale value is a floating point number (decimal) and it defaults to **1.0**. Scaling an object to **2.0** will make it appear twice as large, likewise setting the scale to **0.5** will make it appear half it's original size. Using negative values as scale will flip the image around. Scaling is affected by the sprite's origin.
 >
 ```lua
 Sprite:scale( float startscale, float endscale [, int duration = 0, Easing easing = Linear] )
@@ -129,6 +129,26 @@ Sprite:rotateTo( float toradians [, int duration = 0, Easing easing = Linear] )
 ###### Required Arguments
 * **fromradians** - rotation value at start in radians
 * **toradians** - rotation value at end in radians
+>
+###### Optional Arguments
+* **duration** - duration of the transition in **ms**
+* **easing** - an [Easing](../Easing) function to use
+
+
+## Color
+>
+Changes the virtual light source color of the object. This method requires a color triple, written in decimal. The first value is red (R), the second green (G), and the third blue (B). Each can vary from ***0*** to ***255***.
+>
+For example, **(0,0,0)** indicates black, **(255,255,255)** indicates white (original image). Transparency is not affected.
+>
+```lua
+Sprite:color( int sRed, int sGreen, int sBlue, int tRed, int tGreen, int tBlue [, int duration = 0, Easing easing = Linear] )
+Sprite:colorTo( int tRed, int tGreen, int tBlue [, int duration = 0, Easing easing = Linear] )
+```
+>
+###### Required Arguments
+* **sRed, sGreen, sBlue** - color at start
+* **tRed, tGreen, tBlue** - color at end
 >
 ###### Optional Arguments
 * **duration** - duration of the transition in **ms**
