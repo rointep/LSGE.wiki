@@ -22,8 +22,16 @@ sprite Sprite( string filepath [, Layer layer = Background, Origin origin = TopL
 
 ***
 
-## Fading
+## Fade
+Changes the alpha (opacity) of an object. Value must be between **0.0** (fully invisible) and **1.0** (fully visible)
 ```lua
 Sprite:fade( float startalpha, float endalpha [, int duration = 0, Easing easing = Linear] )
 Sprite:fadeTo( float endalpha [, int duration = 0, Easing easing = Linear] )
 ```
+###### Required Arguments
+* **startalpha** - alpha value at start
+* **endalpha** - alpha value at end
+
+###### Optional Arguments
+* **duration** - duration of the transition in **ms**
+* **easing** - an [Easing](../Easing) function to use
