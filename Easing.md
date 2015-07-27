@@ -1,6 +1,6 @@
 # Easing
 
-Easing is changing the interpolation curve of an sprite's parameter to create effects such as slowing down, speeding-up, elastic motion, bouncing, etc.
+Easing is changing the interpolation curve of a sprite's parameter to create effects such as slowing down, speeding-up, elastic motion, bouncing, etc.
 
 Possible easing values are:
 ```
