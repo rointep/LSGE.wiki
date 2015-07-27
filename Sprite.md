@@ -50,6 +50,11 @@ Changes the alpha (opacity) of an object. Value must be between **0.0** (fully i
 Sprite:fade( float startalpha, float endalpha [, int duration = 0, Easing easing = Linear] )
 Sprite:fadeTo( float endalpha [, int duration = 0, Easing easing = Linear] )
 ```
+Additionally, you can use the following methods to instantly show or hide the object
+```lua
+Sprite:show()
+Sprite:hide()
+```
 >
 ###### Required Arguments
 * **startalpha** - alpha value at start
@@ -198,7 +203,7 @@ Sprite:setBlendMode( BlendMode mode )
 
 It's very common to have some actions in Storyboarding repeat themselves a fixed number of times. For instance, you may want to have an object to fade in and out constantly during a certain playtime. While LSGE's scripting language already has support for loops, it would be extremely inefficient to use them to add a lot of commands to an object as it would result in huge storyboard filesizes, especially when using many objects. In this case, it would be best to use a **loop** (called a **loop region** in LSGE).
 
-Loops are created by starting a new loop region. Any commands inside that loop region will be repeated a desired number of times. Note that a loop region only affects the sprite it was started on; issuing commands on other sprites is completely independent of this loop region. Loop regions cannot be nested.
+Loops are created by starting a new loop region. All commands inside that loop region will be repeated a desired number of times. Note that a loop region only affects the sprite it was started on; issuing commands on other sprites is completely independent of this loop region. Loop regions cannot be nested inside themselves or events.
 
 While in a loop region, the sprite switches to a new timeline called the _region time_. This works like sprite's _local time_. You can move through the timeline by using the ```Sprite:delay()``` and ```Sprite:setDelayTime()``` methods and all commands issued will take region time into account when calculating offsets. When you end a loop region, the object's timeline will switch back to local time.
 
@@ -216,3 +221,87 @@ To end a loop region, use the following method:
 Sprite:endLoopRegion()
 ```
 >
+
+
+***
+
+# Events
+
+In addition to the "implicit" player feedback via the separate Pass/Fail layers, you can use one of several triggers to cause a series of events to happen whenever a condition is fulfilled within a certain time period. In LSGE these are called **Events**.
+
+Similarly to loops, events are created by starting a new event region. All commands inside the event region will be executed when the event's trigger condition is met. Events cannot be nested inside themselves or loop regions.
+
+Events also use a timeline called the _region time_. You can move through the timeline by using the ```Sprite:delay()``` and ```Sprite:setDelayTime()``` methods and all commands issued will take region time into account when calculating offsets. When you end an event region, the object's timeline will switch back to local time.
+
+Unlike other commands, events require you to explicitly specify a time period during which they can be activated.
+
+> To begin an event region, use the following method:
+```lua
+Sprite:beginEventRegion( string event, int starttime, int endtime )
+```
+>
+* **event** - a string which describes the trigger condition for this event. This string must be in the format _"HitSound[SampleSet][AdditionsSampleSet][Addition][CustomSampleSet]"_. For more information on trigger conditions visit the following URL: https://osu.ppy.sh/wiki/Storyboard_Triggers#Trigger_.28T.29_Command
+* **starttime** - start of the time period during which the event is active
+* **endtime** - end of the time period during which the event is active
+>
+You may issue as many commands as you want after starting an event region. All commands issued on this sprite will be executed when the trigger condition is met.
+>
+To end an event region, use the following method:
+```lua
+Sprite:endEventRegion()
+```
+
+***
+
+# Utility methods
+
+These methods are here should you ever need to use them. Practical use cases may be limited.
+
+>
+```lua
+Sprite:clone()
+-- returns an exact copy of the sprite, including all commands issued so far.
+```
+```lua
+Sprite:destroy()
+-- removes this sprite from the storyboard. The sprite will not appear in the final generated code.
+```
+```lua
+Sprite:setFilepath(filepath)
+-- changes the image used by the sprite.
+```
+```lua
+Sprite:setLayer(layer)
+-- changes the layer of the sprite
+```
+```lua
+Sprite:setOrigin(origin)
+-- changes the origin of the sprite
+```
+```lua
+Sprite:clearCommands()
+-- removes all commands issued to this sprite up until this point
+```
+
+***
+
+# Accessors
+
+These methods can be useful if want to retrieve a certain value from a sprite, like position or rotation.
+>
+```lua
+int Sprite:getDelayTime()
+int Sprite:getX()
+int Sprite:getY()
+float Sprite:getAlpha()
+float Sprite:getScale()
+table { x, y } Sprite:getVectorScale()
+float Sprite:getRotation()
+bool Sprite:isFlippedHorizontally()
+bool Sprite:isFlippedVertically()
+BlendMode Sprite:getBlendMode()
+table { r, g, b } Sprite:getColor()
+string Sprite:getFilepath()
+Layer Sprite:getLayer()
+Origin Sprite:getOrigin()
+```
