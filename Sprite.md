@@ -201,7 +201,7 @@ Sprite:setBlendMode( BlendMode mode )
 
 # Loops
 
-It's very common to have some actions in Storyboarding repeat themselves a fixed number of times. For instance, you may want to have an object to fade in and out constantly during a certain playtime. While LSGE's scripting language already has support for loops, it would be extremely inefficient to use them to add a lot of commands to an object as it would result in huge storyboard filesizes, especially when using many objects. In this case, it would be best to use a **loop** (called a **loop region** in LSGE).
+A common task in storyboarding is to have some actions repeat themselves a fixed number of times. For example, you may want to have an object fade in and out several times during play. While LSGE's scripting language already has support for loops, it would be extremely inefficient to add a lot of commands to an object as it would result in huge storyboard filesizes, especially when using many objects. In this case, it would be best to use a **loop** (called a **loop region** in LSGE).
 
 Loops are created by starting a new loop region. All commands inside that loop region will be repeated a desired number of times. Note that a loop region only affects the sprite it was started on; issuing commands on other sprites is completely independent of this loop region. Loop regions cannot be nested inside themselves or events.
 
