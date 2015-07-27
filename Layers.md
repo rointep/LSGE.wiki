@@ -5,8 +5,8 @@ LSGE supports all four Storyboard layers. Each sprite object must be placed on a
 These are the Storyboard layers, in increasing order of priority:
 ```
 Background
-Fail (only displayed if the player is in the "Fail state")
-Pass (only displayed if the player is in the "Pass state")
+Fail
+Pass
 Foreground
 ```
 
